@@ -285,3 +285,18 @@ def test_replaced_answers_still_count_towards_the_cap(cache, tmp_path):
                                    transport=httpx.MockTransport(FakeOpenRouter()), sleep=no_sleep,
                                    spent_before=spent))
     assert stats["budget_stopped"] and stats["spent_total"] <= 10.0
+
+
+def test_encrypted_reasoning_is_left_out_of_the_published_file_only(tmp_path, monkeypatch):
+    monkeypatch.setattr(R, "RAW_DIR", tmp_path / "raw")
+    monkeypatch.setattr(R, "load_config", lambda: {"models": [{"id": "x/a", "omit_encrypted_reasoning": True}, {"id": "x/b"}]})
+    cache = R.Cache(tmp_path / "c.sqlite")
+    details = [{"type": "reasoning.summary", "summary": "s"}, {"type": "reasoning.encrypted", "data": "SECRET"}]
+    response = {"choices": [{"message": {"content": "hi", "reasoning_details": details}}]}
+    for model in ("x/a", "x/b"):
+        job = R.Job(model, "q", "baseline", 0, "p")
+        cache.put({**R._record_base(job, {}, 1, 0.0), "status": "ok", "response": json.dumps(response), "content": "hi"})
+    a, b = (json.loads(p.read_text())["response"]["choices"][0]["message"] for p in sorted(R.export_raw(cache)))
+    assert a == {"content": "hi", "reasoning_details": [details[0], {"type": "reasoning.encrypted", "data": R.OMITTED}]}
+    assert b["reasoning_details"] == details
+    assert "SECRET" in cache.get("x/a|q|baseline|0")["response"]

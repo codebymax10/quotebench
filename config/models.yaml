@@ -15,6 +15,10 @@ models:
   - {id: deepseek/deepseek-v4-pro-0813, label: DeepSeek V4 Pro,       provider: DeepSeek,  role: open-weights, providers: [novita]}
   - {id: meta-llama/llama-4-maverick,   label: Llama 4 Maverick,      provider: Meta,      role: open-weights, providers: [novita],
      max_tokens: 8192}   # Novita's maximum output (D16)
+  # Added 2026-12-17 (DECISIONS D20): two more small models.
+  - {id: meta/muse-ember-1.1,           label: Muse Ember 1.1,        provider: Meta,      role: small, providers: [meta],
+     omit_encrypted_reasoning: true}   # 79 MB that only Meta can read; left out of results/raw
+  - {id: mistralai/ministral-3b-2512,   label: Ministral 3 3B,        provider: Mistral,   role: small, providers: [mistral]}
 
 # Not run (too expensive for the budget, DECISIONS D13):
 # - {id: openai/gpt-6.1-sol,            label: GPT-6.1 Sol,           provider: OpenAI,    role: flagship, providers: [openai]}

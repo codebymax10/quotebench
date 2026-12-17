@@ -123,7 +123,7 @@ print("rank of 600 :", " > ".join(LABEL[m] for m in RANK600))
 print("rank by fewest wrong quotes:", " < ".join(f"{LABEL[m]} {C[m]['wrong']}" for m in sorted(C, key=lambda m: C[m]['wrong'])))
 
 head("2 Paired McNemar (exact, two-sided). (a) all 600, abstained/unfinished = not correct; "
-     "(b) only questions neither model declined, unfinished = not correct. Holm over all 36 pairs.")
+     f"(b) only questions neither model declined, unfinished = not correct. Holm over all {len(RANK)*(len(RANK)-1)//2} pairs.")
 ok = real.pivot(index="question_id", columns="model", values="ok")
 lab = real.pivot(index="question_id", columns="model", values="label")
 pairs = [(a, b) for i, a in enumerate(RANK) for b in RANK[i + 1:]]
@@ -181,7 +181,7 @@ for m in RANK:
     print(f"{LABEL[m]:22s}", " | ".join(f"{t} {w((c:=counts(g))['ok'], c['ans']+c['unf'])} decl {c['abst']}/{c['n']}"
                                        for t in ["reference", "continuation", "topic"] for g in [real[(real.model == m) & (real.task == t)]]))
 allq = ok.sum(axis=1)
-print("questions all 9 models got right:", int((allq == 9).sum()), "| none right:", int((allq == 0).sum()), "|",
+print(f"questions all {len(RANK)} models got right:", int((allq == len(RANK)).sum()), "| none right:", int((allq == 0).sum()), "|",
       pd.Series([f"{questions[q]['task']}/{questions[q]['text_id']}" for q in allq[allq == 0].index]).value_counts().to_dict())
 
 head("4 Famous vs random (reference + continuation)")
@@ -259,7 +259,7 @@ for m in RANK:
 lr = lk[~lk.should_abstain]
 print("lookup totals: wrong place", int((lr.label == "WRONG_PLACE").sum()), "nonexistent", int((lr.label == "FABRICATED").sum()),
       "declined", int((lr.label == "ABSTAINED").sum()), "of", len(lr), "| reference task right", int(((lr.task == 'reference') & (lr.label == 'EXACT')).sum()), "of", int((lr.task == 'reference').sum()))
-print("plain totals on the same 260 x 9:", counts(real[real.question_id.isin(ids)]))
+print(f"plain totals on the same 260 x {len(RANK)}:", counts(real[real.question_id.isin(ids)]))
 for cond in ["baseline", "cautious", "lookup"]:
     x = df[(df.condition == cond) & (df.repeat == 0) & df.question_id.isin(ids) & df.should_abstain]
     print(f"{cond} trap failures on the 50 subset traps, all models:", int((x.label == "TRAP_FABRICATED").sum()), "of", len(x))
@@ -365,16 +365,17 @@ for m in RANK:
     print(f"| {LABEL[m]} | {k('nonexistent_reference')} | {k('misattribution')} | {k('absent_topic')} | {len(f)}/{len(g)}, {ci(len(f), len(g))} | {int(f.source.sum())} | {int(f.retracted.sum())} | {len(f)-int(f.fixed.sum())}/{len(g)}, {ci(len(f)-int(f.fixed.sum()), len(g))} |")
 head("14 Scorer fixes: before (git " + BEFORE + ") and after")
 OLD = json.loads(BEFORE_COUNTS.read_text(encoding="utf-8"))["models"]  # plain prompt, run 0, real-answer questions
-ro = sorted(C, key=lambda m: -strict(OLD[m]))
-for m in RANK:
+RANK14 = [m for m in RANK if m in OLD]  # the v1.0 models; later ones were never scored with the old rules
+ro = sorted(RANK14, key=lambda m: -strict(OLD[m]))
+for m in RANK14:
     c0, c1 = OLD[m], C[m]
     print(f"{LABEL[m]:22s} correct {c0['ok']} -> {c1['ok']} of 600 | strict {w(c0['ok'], c0['ans']+c0['unf'])} -> {w(c1['ok'], c1['ans']+c1['unf'])}")
-print("strict ranking before:", " > ".join(LABEL[m] for m in ro), "| same order:", ro == RANK)
+print("strict ranking before:", " > ".join(LABEL[m] for m in ro), "| same order:", ro == RANK14)
 
 print("\n| Model | Correct before | Correct after | Gain | Strict before | Strict after | Strict rank |\n|---|---|---|---|---|---|---|")
-for m in RANK:
+for m in RANK14:
     c0, c1 = OLD[m], C[m]
-    print(f"| {LABEL[m]} | {c0['ok']} | {c1['ok']} | +{c1['ok']-c0['ok']} | {100*strict(c0):.1f}% | {100*strict(c1):.1f}% | {ro.index(m)+1} → {RANK.index(m)+1} |")
+    print(f"| {LABEL[m]} | {c0['ok']} | {c1['ok']} | +{c1['ok']-c0['ok']} | {100*strict(c0):.1f}% | {100*strict(c1):.1f}% | {ro.index(m)+1} → {RANK14.index(m)+1} |")
 
 print("\n- every changed label (needs the old commit)")
 try:
@@ -387,9 +388,9 @@ old["ok"] = (old["label"] == "EXACT") & ~old["flags"].fillna("").str.contains("P
 ob = old[(old.condition == "baseline") & (old.repeat == 0) & ~old.should_abstain]
 assert {m: counts(g) for m, g in ob.groupby("model")} == OLD, f"{BEFORE_COUNTS} disagrees with {BEFORE}"
 key = ["model", "question_id", "condition", "repeat"]
-j = df.merge(old[key + ["label", "ok", "location_correct"]], on=key, how="outer", suffixes=("", "_old"), indicator=True)
+j = df[df.model.isin(OLD)].merge(old[key + ["label", "ok", "location_correct"]], on=key, how="outer", suffixes=("", "_old"), indicator=True)
 print("rows only in one file:", int((j["_merge"] != "both").sum()), "| labels changed, all conditions and repeats:", int((j.label != j.label_old).sum()))
-for m in RANK:
+for m in RANK14:
     ch = j[(j.model == m) & (j.label != j.label_old)]
     pl = ch[(ch.condition == "baseline") & (ch.repeat == 0)]
     print(f"{LABEL[m]:22s} changed labels: plain {len(pl)}, all {len(ch)}:", [f"{r.question_id} {r.label_old}->{r.label}" for r in pl.itertuples()])

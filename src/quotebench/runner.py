@@ -556,14 +556,32 @@ def archive_cut_off(cache: Cache, max_tokens: int, out_dir: Path,
     return paths
 
 
+OMITTED = "[encrypted reasoning omitted from the published file]"
+
+
+def omit_encrypted_reasoning(response: dict) -> None:
+    """Replace encrypted reasoning, which only the model's maker can read, with a short note."""
+    for choice in response.get("choices") or []:
+        for part in (choice.get("message") or {}).get("reasoning_details") or []:
+            if part.get("type") == "reasoning.encrypted" and part.get("data"):
+                part["data"] = OMITTED
+
+
 def export_raw(cache: Cache) -> list[Path]:
-    """Write every cached call to results/raw/<model>.jsonl (sorted, one record per line)."""
+    """Write every cached call to results/raw/<model>.jsonl (sorted, one record per line).
+
+    Models marked ``omit_encrypted_reasoning`` in the config are published without it (DECISIONS
+    D20: 79 of 81 MB for Muse Ember); the local cache keeps the response as it came.
+    """
     RAW_DIR.mkdir(parents=True, exist_ok=True)
+    omit = {m["id"] for m in load_config()["models"] if m.get("omit_encrypted_reasoning")}
     by_model: dict[str, list[dict]] = {}
     for row in cache.rows():
         rec = dict(row)
         for k in ("request", "response"):
             rec[k] = json.loads(rec[k]) if rec[k] else None
+        if rec["model"] in omit and rec["response"]:
+            omit_encrypted_reasoning(rec["response"])
         by_model.setdefault(rec["model"], []).append(rec)
     paths = []
     for model, recs in by_model.items():

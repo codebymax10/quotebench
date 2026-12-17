@@ -1,56 +1,18 @@
 {
   "note": "OpenRouter list prices and parameters fetched for the most recent paid run, for that run's models only; for the record. The cost of each call in results/ was recorded when it was made (Anthropic API: tokens times the list price fetched at that time).",
-  "fetched": "2026-10-28T14:14:57+00:00",
+  "fetched": "2026-12-17T07:16:44+00:00",
   "models": {
-    "anthropic/claude-opus-5.5": {
-      "prompt": 4e-06,
-      "completion": 2e-05,
+    "meta/muse-ember-1.1": {
+      "prompt": 7e-08,
+      "completion": 3.5e-07,
       "supported_parameters": [
         "include_reasoning",
-        "max_completion_tokens",
         "max_tokens",
         "reasoning",
         "reasoning_effort",
+        "repetition_penalty",
         "response_format",
-        "stop",
-        "structured_outputs",
-        "tool_choice",
-        "tools",
-        "verbosity"
-      ],
-      "context_length": 1000000
-    },
-    "anthropic/claude-sonnet-4.6": {
-      "prompt": 3e-06,
-      "completion": 1.5e-05,
-      "supported_parameters": [
-        "include_reasoning",
-        "max_completion_tokens",
-        "max_tokens",
-        "reasoning",
-        "reasoning_effort",
-        "response_format",
-        "stop",
-        "structured_outputs",
-        "temperature",
-        "tool_choice",
-        "tools",
-        "top_k",
-        "top_p",
-        "verbosity"
-      ],
-      "context_length": 1000000
-    },
-    "anthropic/claude-haiku-4.5": {
-      "prompt": 1e-06,
-      "completion": 5e-06,
-      "supported_parameters": [
-        "include_reasoning",
-        "max_completion_tokens",
-        "max_tokens",
-        "reasoning",
-        "response_format",
-        "stop",
+        "seed",
         "structured_outputs",
         "temperature",
         "tool_choice",
@@ -58,7 +20,7 @@
         "top_k",
         "top_p"
       ],
-      "context_length": 200000
+      "context_length": 1048576
     }
   }
 }

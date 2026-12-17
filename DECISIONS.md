@@ -280,3 +280,29 @@ change no label: `SELF_RETRACTED`; topic quotes must come from the play asked ab
 forms are read; an interrupted import of `results/raw` can no longer lead to a report on partial
 data (`quotebench report` refuses incomplete models). 14 rows changed, in `flags` only.
 **Caveat:** found, fixed and checked with Claude models, which are also under test.
+
+## D20 — Two more small models: Muse Ember 1.1 and Ministral 3 3B (2026-12-17)
+**Decision (Maksim):** add two more small models on his OpenRouter credit and put them on the
+leaderboard: Muse Ember 1.1 (`meta/muse-ember-1.1`, host Meta) and one other. Claude Code chose
+Ministral 3 3B (`mistralai/ministral-3b-2512`, host Mistral), which was on the list planned in D17.
+**Settings:** as for every model (SPEC §6, D16): same questions, prompts, 16,000 tokens, default
+reasoning; both accept temperature 0. `config/scoring.yaml` and the scorer are unchanged, and so is
+every label and rate of the nine v1.0 models. Only Holm-adjusted p-values (55 pairs instead of 36)
+and ranks move.
+**First attempts, not in the results:** Maksim first asked for free models. Muse Ember's free endpoint
+was shut off on 2026-12-16 with 485 of 910 plain-prompt calls answered; the rest failed. Its first
+368 main questions had been scored before the paid run was ordered. The whole test was then run
+again on the paid endpoint, so that all answers come from one endpoint; the free answers are in
+`results/archive/muse_ember_free_endpoint/`. Llama 3.1 8B (914 calls) and Flint v1.1 (65) were
+started and stopped when Maksim wanted only one more model; they were not scored
+(`results/archive/stopped_2026-12-17/`).
+**Result (plain prompt, *Correct (strict)*):** Muse Ember 68.4 % (409/598), 9th of 11; Ministral
+18.3 % (109/595), 11th, not clearly different from Llama 4 Maverick.
+**Caveats (stated in the paper):** Muse Ember was still reasoning at 16,000 tokens on 77 of 600
+questions, which count as wrong; of its finished answers 78.5 % were right. Eight of Ministral's 600
+answers are invalid JSON and count as unfinished; read leniently, two would be correct.
+**Published files:** the encrypted reasoning in Muse Ember's responses (79 of 81 MB, readable only by
+Meta) is left out of `results/raw/` and the archive (`omit_encrypted_reasoning` in
+`config/models.yaml`). Everything else in the responses is kept.
+**Cost:** $2.48 (Muse Ember) and $0.03 (Ministral), plus under $0.01 for the stopped runs; project
+total $34.35 (stopped runs included).

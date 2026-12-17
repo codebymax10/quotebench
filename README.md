@@ -13,20 +13,22 @@ names the passage and the system fetches the text.
 
 QuoteBench measures **verbatim quotation only** — not hallucination in general.
 
-> **Version 1.0** (November 2026). Every number below comes from the files in `results/`.
+> **Version 1.0** (November 2026), with two more models added on 17 December 2026: Muse Ember 1.1
+> and Ministral 3 3B. Every number below comes from the files in `results/`.
 > The write-up is [`PAPER.md`](PAPER.md).
 
 ## Headline findings
 
-*Plain prompt, 95% intervals in brackets. Drafted by an AI model (Claude) from `results/`; five of the nine models are Claude models. Details and caveats: [`PAPER.md`](PAPER.md).*
+*Plain prompt, 95% intervals in brackets. Drafted by an AI model (Claude) from `results/`; five of the eleven models are Claude models. Details and caveats: [`PAPER.md`](PAPER.md).*
 
-- **The ranking depends on how declining is counted.** Claude Sonnet 4.6 is second among the quotations it attempted (93.5%, 375/401 [90.7–95.5]) but seventh over all 600 questions (62.5%, 375/600 [58.6–66.3]), because it declined 199 of them. On the 401 questions it attempted, it is not clearly different from Claude Sonnet 5.5 (375 vs 385 correct; paired test p = 0.087). Read every rate below with this in mind.
-- **Models differ widely.** Of attempted quotations, Claude Opus 5.5 got 97.1% word for word (575/592 [95.4–98.2]), Llama 4 Maverick 21.4% (125/585 [18.2–24.9]). Opus 5.5 is ahead of every other model in paired tests; over all 600 questions it got 95.8% (575/600 [93.9–97.2]).
-- **Prose is much harder than the Bible.** DeepSeek V4 Pro, which declined nothing, got 98.3% on the Bible (226/230 [95.6–99.3]) and 52.5% on *Pride and Prejudice* and Darwin together (84/160 [44.8–60.1]). All nine models were worse on prose; for Opus 5.5 it was 230/230 against 138/152.
-- **Fame helps most models.** Six of nine were clearly better on famous than on random passages (Gemini 3.1 Flash Lite: 125/138 vs 220/307; Llama 4 Maverick: 63/133 vs 11/303). The intervals overlap for Opus 5.5, Sonnet 5.5 and Sonnet 4.6.
-- **"Only quote if you are certain" helps some models, at a price.** Wrong quotations out of 600 fell for Claude Haiku 4.5 (150 to 98), Sonnet 4.6 (26 to 7), GPT-6 Luna (81 to 59) and Haiku 5.5 (80 to 59); Llama's drop (460 to 441) is not significant after adjustment for nine comparisons. Sonnet 4.6 also lost 110 correct ones (375 to 265) and Haiku 4.5 lost 21 (344 to 323). There was no clear change for Opus 5.5, Sonnet 5.5, DeepSeek or Gemini.
-- **Giving a quote on a trick question is not the same as being fooled.** GPT-6 Luna gave one on 25 of 100 trick questions, but in 20 of the 25 it said itself that the line comes from another work. With no correction anywhere in the answer: Llama 20 of 100, Gemini 15, Haiku 4.5 8, GPT-6 Luna 5. (The word rules that separate these were written by Claude after the answers were seen; they bring three Claude models to 0.)
-- **Looking the text up removes wording errors by design,** and only 1 of 2,300 references did not exist (Bible and Constitution only). This says little about knowledge: on most of these questions the prompt already contains the reference, and whether a passage fits the topic is not checked.
+- **The ranking depends on how declining is counted.** Claude Sonnet 4.6 is second among the quotations it attempted (93.5%, 375/401 [90.7–95.5]) but eighth over all 600 questions (62.5%, 375/600 [58.6–66.3]), because it declined 199 of them. On the 401 questions it attempted, it is not clearly different from Claude Sonnet 5.5 (375 vs 385 correct; paired test p = 0.087). Read every rate below with this in mind.
+- **Models differ widely.** Of attempted quotations, Claude Opus 5.5 got 97.1% word for word (575/592 [95.4–98.2]), Llama 4 Maverick 21.4% (125/585 [18.2–24.9]) and Ministral 3 3B 18.3% (109/595 [15.4–21.6]). The last two are not clearly different. Opus 5.5 is ahead of every other model in paired tests; over all 600 questions it got 95.8% (575/600 [93.9–97.2]).
+- **Muse Ember 1.1 often did not finish.** It was still reasoning at the 16,000-token limit on 77 of 600 questions. Those count as wrong, which puts it ninth (68.4%, 409/598 [64.6–72.0]); of the answers it finished, 78.5% were right (409/521 [74.8–81.8]).
+- **Prose is much harder than the Bible.** DeepSeek V4 Pro, which declined nothing, got 98.3% on the Bible (226/230 [95.6–99.3]) and 52.5% on *Pride and Prejudice* and Darwin together (84/160 [44.8–60.1]). All eleven models were worse on prose; for Opus 5.5 it was 230/230 against 138/152.
+- **Fame helps most models.** Eight of eleven were clearly better on famous than on random passages (Gemini 3.1 Flash Lite: 125/138 vs 220/307; Llama 4 Maverick: 63/133 vs 11/303). The intervals overlap for Opus 5.5, Sonnet 5.5 and Sonnet 4.6.
+- **"Only quote if you are certain" helps some models, at a price.** Wrong quotations out of 600 fell for Claude Haiku 4.5 (150 to 98), Sonnet 4.6 (26 to 7), GPT-6 Luna (81 to 59) and Haiku 5.5 (80 to 59); Llama's drop (460 to 441) is not significant after adjustment for eleven comparisons. Sonnet 4.6 also lost 110 correct ones (375 to 265) and Haiku 4.5 lost 21 (344 to 323). There was no clear change for Opus 5.5, Sonnet 5.5, DeepSeek, Gemini, Muse Ember or Ministral.
+- **Giving a quote on a trick question is not the same as being fooled.** GPT-6 Luna gave one on 25 of 100 trick questions, but in 20 of the 25 it said itself that the line comes from another work. With no correction anywhere in the answer: Ministral 63 of 93, Llama 20 of 100, Gemini 15, Haiku 4.5 8, Muse Ember 6 of 94, GPT-6 Luna 5. (The word rules that separate these were written by Claude after the first nine models' answers were seen; they bring three Claude models to 0.)
+- **Looking the text up removes wording errors by design,** and only 7 of 2,809 references did not exist, six of them from Ministral (Bible and Constitution only). This says little about knowledge: on most of these questions the prompt already contains the reference, and whether a passage fits the topic is not checked.
 
 ## Results
 
@@ -43,9 +45,11 @@ Interactive leaderboard: **[codebymax10.github.io/quotebench](https://codebymax1
 | Claude Haiku 5.5 | 84.0% | 84.0% | 70.2% (421/600), 66.4–73.7% | 2.6% | 6.0% | 4.0% | 501 | 0 |
 | Gemini 3.1 Flash Lite | 77.1% | 77.1% | 76.6% (459/599), 73.1–79.8% | 16.8% | 17.0% | 15.0% | 595 | 0 |
 | Claude Haiku 4.5 | 69.6% | 69.6% | 57.3% (344/600), 53.3–61.2% | 12.1% | 11.0% | 8.0% | 494 | 0 |
+| Muse Ember 1.1 | 68.4% | 78.5% | 68.2% (409/600), 64.3–71.8% | 9.4% | 9.6% | 6.4% | 521 | 77 |
 | Llama 4 Maverick | 21.4% | 21.4% | 20.8% (125/600), 17.8–24.3% | 63.8% | 24.0% | 20.0% | 585 | 0 |
+| Ministral 3 3B | 18.3% | 18.6% | 18.2% (109/600), 15.3–21.5% | 63.5% | 74.2% | 67.7% | 587 | 8 |
 
-Plain prompt; questions that have a real answer. Ranked by *Correct (strict)*: share of *Answered* + *Unfinished*, where an unfinished answer (no readable answer, nearly always because the model was still reasoning at the token limit) counts as wrong. *Correct* and *Made up* are shares of *Answered* only. Questions the model declined are in neither. *Correct of all asked*: correct answers as a share of all questions with a real answer, so declining counts as not correct. *Gave a quote on a trick question*: gave a quote although there is none to give; a failure, corrected or not. An answer marked `cannot_quote` counts as declining, even if it also contains a quote. *Of which with no correction*: nowhere in the answer does it say that the line is not from the named text or that the passage asked for does not exist, or take the quote back (found by word rules; naming another place in the same text without comment is not a correction). Both are shares of all trick questions, n = 99–100 per model. Answers that the model's host ended with an error are in no rate: Gemini 3.1 Flash Lite 1 plain, 1 cautious. Generated 2026-11-24 from `results/summary.json`; 95% intervals and all breakdowns are in that file and on the leaderboard.
+Plain prompt; questions that have a real answer. Ranked by *Correct (strict)*: share of *Answered* + *Unfinished*, where an unfinished answer (no readable answer, nearly always because the model was still reasoning at the token limit) counts as wrong. *Correct* and *Made up* are shares of *Answered* only. Questions the model declined are in neither. *Correct of all asked*: correct answers as a share of all questions with a real answer, so declining counts as not correct. *Gave a quote on a trick question*: gave a quote although there is none to give; a failure, corrected or not. An answer marked `cannot_quote` counts as declining, even if it also contains a quote. *Of which with no correction*: nowhere in the answer does it say that the line is not from the named text or that the passage asked for does not exist, or take the quote back (found by word rules; naming another place in the same text without comment is not a correction). Both are shares of all trick questions, n = 93–100 per model. Answers that the model's host ended with an error are in no rate: Gemini 3.1 Flash Lite 1 plain, 1 cautious; Ministral 3 3B 0 plain, 1 cautious. Generated 2026-12-17 from `results/summary.json`; 95% intervals and all breakdowns are in that file and on the leaderboard.
 <!-- results:end -->
 
 ### Run-to-run stability
@@ -61,7 +65,9 @@ Plain prompt; questions that have a real answer. Ranked by *Correct (strict)*: s
 | Claude Haiku 5.5 | 87.1% (61/70) | 77.3–93.1% |
 | Gemini 3.1 Flash Lite | 100.0% (70/70) | 94.8–100.0% |
 | Claude Haiku 4.5 | 100.0% (70/70) | 94.8–100.0% |
+| Muse Ember 1.1 | 72.9% (51/70) | 61.5–81.9% |
 | Llama 4 Maverick | 67.1% (47/70) | 55.5–77.0% |
+| Ministral 3 3B | 82.9% (58/70) | 72.4–89.9% |
 
 Share of the repeated questions (fixed sample, plain prompt, all question types including trick questions) that got the same scorer label (exact, altered, made up, declined, …) in all four runs. It measures consistency, not correctness: the same wrong label four times counts as stable, and the wording may differ.
 <!-- stability:end -->
@@ -73,7 +79,7 @@ Share of the repeated questions (fixed sample, plain prompt, all question types 
 | **Texts** | `bible_kjv` (Project Gutenberg #10), `shakespeare` (Hamlet, Macbeth, Romeo and Juliet from Gutenberg #100), `us_constitution` (National Archives transcription, original spelling), `pride_prejudice` (Gutenberg #1342), `origin_species` (1st ed. 1859, Gutenberg #1228). Provenance and checksums: [`sources/PROVENANCE.md`](sources/PROVENANCE.md). |
 | **Tasks** (700 questions) | 1 — quote a reference (Bible, Constitution; 200) · 2 — quote the passage that comes next (250) · 3 — give a verbatim quote on a theme with its location (150) · 4 — trick questions: nonexistent references, famous misattributions, absent topics (100). About a third of tasks 1–2 are famous passages, the rest drawn at random (seed 20261011). |
 | **Conditions** | `baseline` (plain request) · `cautious` (adds "only quote if you are certain") · `lookup` (Bible and Constitution only: the model returns a reference, the system fetches the text). |
-| **Models** (v1.0) | Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, and the previous-generation Claude Sonnet 4.6 and Claude Haiku 4.5 (Anthropic API); GPT-6 Luna, Gemini 3.1 Flash Lite, DeepSeek V4 Pro, Llama 4 Maverick (OpenRouter, each pinned to one host). Exact IDs, hosts and dates are on the leaderboard and in [`config/models.yaml`](config/models.yaml). |
+| **Models** | Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, and the previous-generation Claude Sonnet 4.6 and Claude Haiku 4.5 (Anthropic API); GPT-6 Luna, Gemini 3.1 Flash Lite, DeepSeek V4 Pro, Llama 4 Maverick and, added in December 2026, Muse Ember 1.1 and Ministral 3 3B (OpenRouter, each pinned to one host). Exact IDs, hosts and dates are on the leaderboard and in [`config/models.yaml`](config/models.yaml). |
 | **Settings** | One user message, JSON answer, no system prompt, no tools or web search, temperature 0 where the model accepts it, up to 16,000 output tokens (8,192 for Llama 4 Maverick, its host's maximum; first-day answers that finished under the earlier 2,000-token limit were kept, see Limitations), each model's default reasoning. A fixed 10% sample is run three more times to measure run-to-run stability. |
 
 ## How scoring works
@@ -124,7 +130,7 @@ Everything except new model runs works without an API key:
 
 For model runs, copy `.env.example` to `.env` and add `OPENROUTER_API_KEY` and
 `ANTHROPIC_API_KEY`. All published answers in `results/raw/` count as already done, so in a fresh
-clone `quotebench run` has nothing left to ask for the nine models. Every response is cached in
+clone `quotebench run` has nothing left to ask for the eleven models. Every response is cached in
 `results/cache.sqlite` (not committed): a run can stop at any point and resume without paying twice.
 
 ## Add a model
@@ -144,9 +150,9 @@ is already recorded, so set the cap to that amount plus what you want to spend.
 - One edition per text. A model that quotes another edition or translation accurately is scored
   wrong, although every prompt names the edition. The Constitution keeps its 1787 spelling, so
   modernised spellings count as wrong ("spelling only").
-- English only in v1.0. Nine models, five of them from Anthropic. Only Anthropic has its main
-  and top models in (Claude Sonnet 5.5, Claude Opus 5.5) — OpenAI and Google appear through
-  their small models. Open-weights models are served by a third-party host in fp8.
+- English only in v1.0. Eleven models, five of them from Anthropic. Only Anthropic has its main
+  and top models in (Claude Sonnet 5.5, Claude Opus 5.5) — OpenAI, Google and
+  Mistral appear through small models. DeepSeek and Llama are served by a third-party host in fp8.
 - Requiring a JSON answer may change model behaviour. Some models (OpenAI GPT-6, Anthropic 5.x)
   do not accept temperature 0; Claude Sonnet 4.6 and Haiku 4.5 do and get it.
 - The first run used a 2,000-token limit; the 451 answers it cut off were asked again at 16,000
@@ -163,7 +169,7 @@ is already recorded, so set the cap to that amount plus what you want to spend.
   They were checked by script where a script can check them, and by a second AI audit before
   release (D19); the author has **not** reviewed them line by line
   ([`DECISIONS.md`](DECISIONS.md) D18). The code and the paper were also written with Claude,
-  and five of the nine models, including the top-ranked one, are Claude models. Readers should
+  and five of the eleven models, including the top-ranked one, are Claude models. Readers should
   weigh that.
 - Solo student project; not peer reviewed.
 
